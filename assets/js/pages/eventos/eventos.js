@@ -1,0 +1,71 @@
+let eventos = getData("eventos");
+
+function render() {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    eventos.forEach((e, i) => {
+        lista.innerHTML += `
+            <div>
+                ${e.titulo} - ${e.data}
+                <button onclick="remover(${i})">X</button>
+            </div>
+        `;
+    });
+}
+
+function remover(i) {
+    eventos.splice(i, 1);
+    saveData("eventos", eventos);
+    render();
+}
+
+document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const titulo = document.getElementById("titulo").value;
+    const data = document.getElementById("data").value;
+
+    eventos.push({ titulo, data });
+    saveData("eventos", eventos);
+
+    e.target.reset();
+    render();
+});
+
+
+let usuarios = getData("usuarios");
+
+function render() {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+
+    usuarios.forEach((u, i) => {
+        lista.innerHTML += `
+            <div>
+                ${u.nome} - ${u.email}
+            </div>
+        `;
+    });
+
+
+    eventos.forEach((e, i) => {
+        lista.innerHTML += `
+            <div>
+                ${e.titulo} - ${e.data}
+                <button onclick="remover(${i})">X</button>
+            </div>
+        `;
+    });
+}
+
+function getData(key) {
+    return JSON.parse(localStorage.getItem(key)) || [];
+}
+
+function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+render();
